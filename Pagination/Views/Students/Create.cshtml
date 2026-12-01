@@ -1,0 +1,39 @@
+@model Pagination.Models.CreateStudentViewModel
+@{
+    ViewData["Title"] = "Студент қосу";
+}
+
+<h1 class="h2 mb-4">Студент қосу</h1>
+<div class="row">
+    <div class="col-md-7 col-lg-6">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Specialty" class="form-label"></label>
+                <input asp-for="Specialty" class="form-control" />
+                <span asp-validation-for="Specialty" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ProfileImage" class="form-label"></label>
+                <input asp-for="ProfileImage" type="file" accept="image/jpeg,image/png" class="form-control" />
+                <span asp-validation-for="ProfileImage" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Сақтау</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Болдырмау</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

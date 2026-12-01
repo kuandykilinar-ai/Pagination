@@ -1,0 +1,79 @@
+@model Pagination.Models.StudentListViewModel
+@{
+    ViewData["Title"] = "Студенттер";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Студенттер</h1>
+        <p class="text-muted mb-0">Барлығы: @Model.TotalCount</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Студент қосу</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-sm-8 col-md-6">
+        <label for="searchString" class="visually-hidden">Аты, тегі немесе мамандығы</label>
+        <input id="searchString" name="searchString" value="@Model.SearchString" class="form-control" placeholder="Аты, тегі немесе мамандығы" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Іздеу</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Тазарту</a>
+    </div>
+</form>
+
+@if (Model.Students.Count == 0)
+{
+    <div class="alert alert-info">Іздеу бойынша студент табылмады.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Профиль</th>
+                    <th scope="col">Аты-жөні</th>
+                    <th scope="col">Мамандығы</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model.Students)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(student.ProfileImagePath))
+                            {
+                                var fileName = System.IO.Path.GetFileName(student.ProfileImagePath);
+                                <img src="@Url.Action("ProfileImage", "Students", new { fileName })" alt="@student.FirstName @student.LastName профилінің суреті" width="56" height="56" class="rounded-circle object-fit-cover" />
+                            }
+                            else
+                            {
+                                <span class="d-inline-flex rounded-circle bg-secondary-subtle text-secondary justify-content-center align-items-center" style="width:56px;height:56px" aria-label="Сурет жоқ">—</span>
+                            }
+                        </td>
+                        <td>@student.FirstName @student.LastName</td>
+                        <td>@student.Specialty</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav aria-label="Студенттер тізімінің беттері">
+        <ul class="pagination">
+            <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-searchString="@Model.SearchString" aria-label="Алдыңғы бет">Алдыңғы</a>
+            </li>
+            @for (var pageItem = 1; pageItem <= Model.TotalPages; pageItem++)
+            {
+                <li class="page-item @(pageItem == Model.PageNumber ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@pageItem" asp-route-searchString="@Model.SearchString" aria-current="@(pageItem == Model.PageNumber ? "page" : null)">@pageItem</a>
+                </li>
+            }
+            <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-searchString="@Model.SearchString" aria-label="Келесі бет">Келесі</a>
+            </li>
+        </ul>
+    </nav>
+}
